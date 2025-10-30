@@ -24,7 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "imu.h"
+#include "../Inc/imu.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,7 +45,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t chip_id = 0x01;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -75,7 +75,6 @@ int main(void) {
     HAL_Init();
 
     /* USER CODE BEGIN Init */
-    bmi088_init();
 
     /* USER CODE END Init */
 
@@ -91,6 +90,7 @@ int main(void) {
     MX_SPI1_Init();
     MX_TIM6_Init();
     /* USER CODE BEGIN 2 */
+    bmi088_init();
     HAL_TIM_Base_Start_IT(&htim6);
     /* USER CODE END 2 */
 

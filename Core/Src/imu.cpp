@@ -1,7 +1,7 @@
 //
 // Created by zbxboris on 10/12/2025.
 //
-#include "imu.h"
+#include "../Inc/imu.h"
 
 #include <cstdio>
 #include <stdbool.h>
@@ -104,12 +104,12 @@ void bmi088_init(void) {
 
     // Switch ACCEL to Normal Mode
     BMI088_ACCEL_NS_L();
-    bmi088_write_reg(0x7C, 0x00);
     HAL_Delay(1);
     bmi088_write_reg(0x7D, 0x04); // Write 0x04 to ACC_PWR_CTRL(0x7D)
     HAL_Delay(1);
+    bmi088_write_reg(0x41, 0x02);
     BMI088_ACCEL_NS_H();
-}
+};
 
 
 void IMU::acc_calculate() {
